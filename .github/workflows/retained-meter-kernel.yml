@@ -1,0 +1,68 @@
+name: Retained meter kernel compatibility
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/retained-meter-kernel.yml"
+      - "scripts/build_retained_meter_kernel.py"
+      - "hf-kernels/governed-inference-meter/source-binding.observed.json"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/retained-meter-kernel.yml"
+      - "scripts/build_retained_meter_kernel.py"
+      - "hf-kernels/governed-inference-meter/source-binding.observed.json"
+permissions:
+  contents: read
+jobs:
+  retained-meter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: szl-holdings/governed-inference-meter
+          ref: aee6466ecaaa1f311d42885f7927331e2f6508c8
+          path: archived-source
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the pinned CPU client
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
+          python -m pip install kernels==0.18.2
+      - name: Build and validate the retained archive on CPU
+        env:
+          HF_HUB_OFFLINE: "1"
+          HF_HUB_DISABLE_TELEMETRY: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python scripts/build_retained_meter_kernel.py archived-source "$RUNNER_TEMP/retained-meter"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from kernels import get_local_kernel
+          from kernels._rust import Digest, Metadata
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "retained-meter"
+          for variant in ("torch-cpu", "torch-universal"):
+              path = root / "build" / variant
+              metadata = Metadata.read_from_file(path / "metadata.json")
+              metadata.digest.validate(Digest.hash_variant(metadata.digest.algorithm, path))
+              module = get_local_kernel(path)
+              assert Path(module.__file__).resolve() == (path / "__init__.py").resolve()
+              result = module.selfcheck()
+              assert result["passed"] and result["allow_call_ran"] and result["deny_call_blocked"]
+              assert result["chain_ok"] and result["chain_depth"] == 2 and result["tamper_detected"]
+              assert result["energy_mode_first_call"] == "unmeasured"
+              assert result["joules_honest_when_unmeasured"] and result["tpj_honest_when_unmeasured"]
+              assert not result["nvml_available"]
+              assert len(module.__all__) == 39 and all(hasattr(module, name) for name in module.__all__)
+              print(json.dumps({"variant": variant, "exports": len(module.__all__), "selfcheck": result}))
+          chosen = get_local_kernel(root)
+          assert Path(chosen.__file__).resolve() == (root / "build/torch-cpu/__init__.py").resolve()
+          PY
