@@ -32,6 +32,11 @@ def read_modules(repository: Path, binding: dict) -> tuple[str, dict[str, bytes]
     modules = {}
     for item in binding["files"]:
         path = item["source_path"]
+        if path is None and item.get("hub_path") == "build/torch-cpu/metadata.json":
+            # The observed binding records the original Hub-generated manifest separately.
+            continue
+        if not isinstance(path, str):
+            raise ValueError(f"missing archived source path: {item.get('hub_path')}")
         name = path.rsplit("/", 1)[-1]
         if (name not in NAMES or name in modules
                 or path != f"build/torch-universal/{PACKAGE}/{name}"):
