@@ -35,6 +35,10 @@ the energy field is `null` and labeled `UNAVAILABLE` — never a fabricated numb
 
 ---
 
+## Scope and data boundary
+
+This is non-clinical software for compute-energy telemetry and receipt verification. Use synthetic or technical workload metadata only; do not submit patient data, PHI, clinical records, or confidential prompts. This is a usage restriction, not a claim that the package automatically detects or removes sensitive input.
+
 ## Artifact truth card
 
 | Field | Truthful classification |
