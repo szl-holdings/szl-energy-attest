@@ -35,6 +35,10 @@ the energy field is `null` and labeled `UNAVAILABLE` — never a fabricated numb
 
 ---
 
+## Scope and data boundary
+
+This repository is executable measurement and receipt software, not trained weights and not a carbon model. MEASURED joules come only from real NVML; when no GPU is present, the energy field is `null` and labeled `UNAVAILABLE`. Whether the repository is non-clinical, accepts patient data or PHI, or is synthetic-only is UNKNOWN from the excerpt.
+
 ## Artifact truth card
 
 | Field | Truthful classification |
