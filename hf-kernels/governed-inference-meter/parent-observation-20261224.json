@@ -1,0 +1,119 @@
+{
+  "repo_id": "SZLHOLDINGS/governed-inference-meter",
+  "repo_type": "kernel",
+  "revision": "a243679d1428bd9e75028e16674eb6399a52236e",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 127,
+      "git_blob": "6b7a283f6a9d189d65bccdb859c6f80016f52228",
+      "sha256": "315871b322399f4d4163420d48ab6b22bae746799c5178967623ffa6ba7b6504"
+    },
+    {
+      "path": "LICENSE",
+      "size": 11358,
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "size": 2595,
+      "git_blob": "af96adf1c4f8cd58f0dbb34d0a99e16e83863b70",
+      "sha256": "a5322a213cce8ab2f40350c68ff040bd6219b015d20890ebef6f5cd1d39ee8a3"
+    },
+    {
+      "path": "build/torch-cpu/governed_inference_meter/__init__.py",
+      "size": 11909,
+      "git_blob": "797f30020d98cf377d9d8353f3684734fcc89a2f",
+      "sha256": "26eb6c23beea51693707fa74866f9e1e169c11923edc50bc7f55fda8e8872dc9"
+    },
+    {
+      "path": "build/torch-cpu/governed_inference_meter/_attest.py",
+      "size": 9960,
+      "git_blob": "cf13e067abbcd692c8d3bc7090d5af9638836fa5",
+      "sha256": "6a3065be1e459bdd584f14189883edf287146671c87053b46748f0dd2781806e"
+    },
+    {
+      "path": "build/torch-cpu/governed_inference_meter/_energy.py",
+      "size": 9324,
+      "git_blob": "92fc2074a07842bbb0f257ce5513fdd1bae174cb",
+      "sha256": "465e3d89f351e1a62f3f5c172967800de834a638f4c63eb6a439a8933b374e93"
+    },
+    {
+      "path": "build/torch-cpu/governed_inference_meter/_policy.py",
+      "size": 3281,
+      "git_blob": "baa972ed6e0dea4a5f84463a9ef3db3f666525ea",
+      "sha256": "f5c9eac9ad57df0c2ec722fdd116fcf18c9e9c85ff043c3c2b23b5ec00f01955"
+    },
+    {
+      "path": "build/torch-cpu/governed_inference_meter/_receipt.py",
+      "size": 8408,
+      "git_blob": "61ceab521c60c7320fa715b959064418af653d52",
+      "sha256": "415450c448534ff6e491981239cd2f17775bb6c0157ded3d857c6fefb4ed9204"
+    },
+    {
+      "path": "build/torch-cpu/governed_inference_meter/_spine.py",
+      "size": 15087,
+      "git_blob": "e36ce837e7153520a24d7883467d18dd4cf67303",
+      "sha256": "4c1e0a20c4d34eef8975a7fced9dfb10bf276bd280cfe9b2c8717a9a97f644a8"
+    },
+    {
+      "path": "build/torch-cpu/metadata.json",
+      "size": 208,
+      "git_blob": "21ac25a7c8b336b8a4c399fd3bebd8318d93c0d9",
+      "sha256": "513c45bd6834e853a2afbaf31c672c2ef083d037ccb21feb38d928e162682a88"
+    },
+    {
+      "path": "build/torch-universal/governed_inference_meter/__init__.py",
+      "size": 11909,
+      "git_blob": "797f30020d98cf377d9d8353f3684734fcc89a2f",
+      "sha256": "26eb6c23beea51693707fa74866f9e1e169c11923edc50bc7f55fda8e8872dc9"
+    },
+    {
+      "path": "build/torch-universal/governed_inference_meter/_attest.py",
+      "size": 9960,
+      "git_blob": "cf13e067abbcd692c8d3bc7090d5af9638836fa5",
+      "sha256": "6a3065be1e459bdd584f14189883edf287146671c87053b46748f0dd2781806e"
+    },
+    {
+      "path": "build/torch-universal/governed_inference_meter/_energy.py",
+      "size": 9324,
+      "git_blob": "92fc2074a07842bbb0f257ce5513fdd1bae174cb",
+      "sha256": "465e3d89f351e1a62f3f5c172967800de834a638f4c63eb6a439a8933b374e93"
+    },
+    {
+      "path": "build/torch-universal/governed_inference_meter/_policy.py",
+      "size": 3281,
+      "git_blob": "baa972ed6e0dea4a5f84463a9ef3db3f666525ea",
+      "sha256": "f5c9eac9ad57df0c2ec722fdd116fcf18c9e9c85ff043c3c2b23b5ec00f01955"
+    },
+    {
+      "path": "build/torch-universal/governed_inference_meter/_receipt.py",
+      "size": 8408,
+      "git_blob": "61ceab521c60c7320fa715b959064418af653d52",
+      "sha256": "415450c448534ff6e491981239cd2f17775bb6c0157ded3d857c6fefb4ed9204"
+    },
+    {
+      "path": "build/torch-universal/governed_inference_meter/_spine.py",
+      "size": 15087,
+      "git_blob": "e36ce837e7153520a24d7883467d18dd4cf67303",
+      "sha256": "4c1e0a20c4d34eef8975a7fced9dfb10bf276bd280cfe9b2c8717a9a97f644a8"
+    },
+    {
+      "path": "build/torch-universal/governed_inference_meter/metadata.json",
+      "size": 850,
+      "git_blob": "b7bcdbd5e65a5cfa9a2f9f3736a2161fc85da732",
+      "sha256": "8c543507415f54c16d7dec46de32b2a8f9a9f4143691367c9638127cf70fea4c"
+    },
+    {
+      "path": "contract.json",
+      "size": 333,
+      "git_blob": "7d50df2606f612b62125a0e6a73e5e43bd04d963",
+      "sha256": "2e03782473b523fc7cb834873d94f977bb5e9fc63a7026b32de6ed0d8fa68d81"
+    }
+  ],
+  "schema": "szl.retained-meter-parent-observation/v1",
+  "evidence_class": "OBSERVED_PUBLIC_BYTES",
+  "observed_at": "2026-12-24",
+  "note": "Read-only observation at the exact immutable revision; all 18 files independently hashed. Not publication authority or runtime qualification."
+}
